@@ -4,6 +4,7 @@ import pandas as pd
 from datetime import date
 from google import genai
 from google.genai import types
+API_URL = "https://onrender.com"
 
 import os
 API_URL = st.secrets.get("API_URL", os.getenv("API_URL", "http://127.0.0.1:8000"))
