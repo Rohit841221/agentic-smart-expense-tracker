@@ -1,0 +1,48 @@
+# ==============================================================================
+# SMART EXPENSE TRACKER (FASTAPI + MYSQL + STREAMLIT + MULTIMODAL AI)
+# Complete Startup & Database Verification Commands Guide
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# STEP 1: START THE FASTAPI BACKEND (Terminal 1)
+# ------------------------------------------------------------------------------
+# Navigate to the project directory on Desktop
+cd ~/Desktop/smart-expense-tracker
+
+# Ensure any hanging virtual environment is deactivated (use Anaconda base)
+deactivate 2>/dev/null
+
+# Start the FastAPI server on port 8000 (without --reload to prevent file-scan hangs)
+uvicorn backend:app --port 8000
+
+# Backend API Swagger Docs URL (Open in Chrome to test APIs):
+# http://127.0.0
+
+
+# ------------------------------------------------------------------------------
+# STEP 2: START THE STREAMLIT FRONTEND + AI ASSISTANT (Terminal 2)
+# ------------------------------------------------------------------------------
+# Open a second terminal (+) and navigate to the project directory
+cd ~/Desktop/smart-expense-tracker
+
+# Ensure any hanging virtual environment is deactivated
+deactivate 2>/dev/null
+
+# Launch the Streamlit web application on port 8505
+streamlit run frontend.py --server.port 8505
+
+# Frontend Web App URL (Open in Chrome):
+# http://localhost:8505
+
+
+# ------------------------------------------------------------------------------
+# STEP 3: CHECK SAVED RECORDS DIRECTLY IN MYSQL DATABASE (Optional)
+# ------------------------------------------------------------------------------
+# View all permanently stored expense records directly from the Mac terminal
+/usr/local/mysql/bin/mysql -u root -proot1234 -e "SELECT * FROM smart_expense_db.expenses;"
+
+
+# ------------------------------------------------------------------------------
+# STEP 4: STOP SERVERS WHEN FINISHED
+# ------------------------------------------------------------------------------
+# Press Control + C (Ctrl + C) inside both terminals to safely shut down the servers.

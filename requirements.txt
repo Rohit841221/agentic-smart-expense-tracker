@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+mysql-connector-python
+pydantic
+streamlit
+pandas
+requests
