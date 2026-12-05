@@ -5,7 +5,8 @@ from datetime import date
 from google import genai
 from google.genai import types
 
-API_URL = "http://127.0.0.1:8000"
+import os
+API_URL = st.secrets.get("API_URL", os.getenv("API_URL", "http://127.0.0.1:8000"))
 
 st.set_page_config(page_title="Smart Expense Tracker", page_icon="💰", layout="wide")
 st.title("💰 Smart Expense Tracker (Multimodal AI + FastAPI + MySQL)")
