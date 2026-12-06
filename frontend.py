@@ -5,7 +5,6 @@ from datetime import date
 from google import genai
 from google.genai import types
 
-# IMPORTANT: Ensure the full Render backend URL is inside the quotes below
 API_URL = "https://onrender.com"
 
 st.set_page_config(page_title="Smart Expense Tracker", page_icon="💰", layout="wide")
@@ -201,3 +200,5 @@ if prompt := st.chat_input("Or type here: 'Add 60 rs for Maggi' / 'Total spendin
             st.chat_message("assistant").markdown(reply_text)
             if res.function_calls:
                 st.rerun()
+        except Exception as e:
+            st.error(f"AI Error: {e}")
