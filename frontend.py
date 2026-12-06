@@ -5,7 +5,7 @@ from datetime import date
 from google import genai
 from google.genai import types
 
-API_URL = "https://onrender.com"
+API_URL = "https://" + "agentic-smart-expense-tracker" + ".onrender.com"
 
 st.set_page_config(page_title="Smart Expense Tracker", page_icon="💰", layout="wide")
 st.title("💰 Smart Expense Tracker (Multimodal AI + FastAPI + MySQL)")
